@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 
-namespace LizardKit.Scripts.BaseExtensions
+namespace LizardKit.BaseExtensions
 {
     public static class StringExtensions
     {
