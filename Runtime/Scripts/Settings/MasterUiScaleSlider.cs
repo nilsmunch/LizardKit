@@ -10,6 +10,7 @@ namespace LizardKit.Settings
         public ModalWindow KeepOrCancel;
         
         public static int UiScale = 1;
+        public override string PlayerPrefKey() => "ui_scale";
         public static void GlobalPreload()
         {
             UiScale = PlayerPrefs.GetInt("ui_scale",1);

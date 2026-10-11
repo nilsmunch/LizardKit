@@ -22,7 +22,8 @@ namespace LizardKit.Settings
             if (Slider) Slider.value = PlayerPrefs.GetFloat("bgm_volume", 0.5f);
         }
 
-        protected override float StartingValue() => PlayerPrefs.GetFloat("bgm_volume", 0.5f);
+        protected override float StartingValue() => PlayerPrefs.GetFloat(PlayerPrefKey(), 0.5f);
+        public override string PlayerPrefKey() => "bgm_volume";
 
         protected override void ValueChanged(float val)
         {

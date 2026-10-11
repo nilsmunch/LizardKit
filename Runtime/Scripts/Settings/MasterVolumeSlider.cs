@@ -13,7 +13,7 @@ namespace LizardKit.Settings
 
         public override void Preload()
         {
-            AudioListener.volume = PlayerPrefs.GetFloat("master_volume", 0.5f);
+            AudioListener.volume = PlayerPrefs.GetFloat(PlayerPrefKey(), 0.5f);
             base.Preload();
         }
         
@@ -24,6 +24,7 @@ namespace LizardKit.Settings
         }
 
         protected override float StartingValue() => AudioListener.volume;
+        public override string PlayerPrefKey() => "master_volume";
 
 
         protected override void ValueChanged(float val)

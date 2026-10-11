@@ -4,12 +4,18 @@ using UnityEngine.UI;
 
 namespace LizardKit.Settings
 {
-    public abstract class SliderSetting : MonoBehaviour
+    public abstract class SliderSetting : MonoBehaviour, IGameSetting
     {
         protected Slider Slider;
         private bool _preloaded;
 
         protected abstract float StartingValue();
+        public abstract string PlayerPrefKey();
+
+        public void Preconfigure()
+        {
+            Preload();
+        }
 
         public virtual void Preload()
         {
@@ -38,5 +44,6 @@ namespace LizardKit.Settings
         {
             throw new NotImplementedException();
         }
+
     }
 }

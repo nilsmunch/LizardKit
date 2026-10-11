@@ -13,7 +13,8 @@ namespace LizardKit.Settings
             return PlayerPrefs.GetFloat("sfx_volume", 0.75f);
         }
 
-        protected override float StartingValue() => PlayerPrefs.GetFloat("sfx_volume", 0.75f);
+        protected override float StartingValue() => PlayerPrefs.GetFloat(PlayerPrefKey(), 0.75f);
+        public override string PlayerPrefKey() => "sfx_volume";
 
 
         protected override void ValueChanged(float val)
@@ -21,7 +22,7 @@ namespace LizardKit.Settings
             SoundEffectHandler.Volume = val;
             var test = TestEffects[UnityEngine.Random.Range(0,TestEffects.Count)];
             SoundEffectHandler.PlayClip(test);
-            PlayerPrefs.SetFloat("sfx_volume", val);
+            PlayerPrefs.SetFloat(PlayerPrefKey(), val);
             PlayerPrefs.Save();
         }
     }

@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace LizardKit.Settings
 {
-    public abstract class SettingToggle : MonoBehaviour
+    public abstract class SettingToggle : MonoBehaviour, IGameSetting
     {
         private Toggle _toggle;
         private bool _preloaded;
@@ -17,6 +17,10 @@ namespace LizardKit.Settings
         {
             return GetType().Name;
         }
+
+        public string PlayerPrefKey() => SettingKey();
+
+        public void Preconfigure() => Preload();
 
         public virtual void Preload()
         {
@@ -58,5 +62,6 @@ namespace LizardKit.Settings
         {
             if (_toggle) _toggle.onValueChanged.RemoveListener(ShiftState);
         }
+
     }
 }
