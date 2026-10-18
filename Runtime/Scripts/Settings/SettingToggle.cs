@@ -1,11 +1,12 @@
 using System;
 using LizardKit.Audio;
+using LizardKit.Scaffolding;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace LizardKit.Settings
 {
-    public abstract class SettingToggle : MonoBehaviour, IGameSetting
+    public abstract class SettingToggle : MonoBehaviour, IGameSetting, INeedsInitialization
     {
         private Toggle _toggle;
         private bool _preloaded;
@@ -26,9 +27,16 @@ namespace LizardKit.Settings
         {
             if (_preloaded) return;
             _preloaded = true;
-            _toggle = GetComponent<Toggle>();
+            LocateToggle();
             _settingsKey = SettingKey(); 
             _toggle.isOn = PlayerPrefs.GetInt(_settingsKey, (ShouldStartEnabled() ? 1:0)) == 1;
+        }
+
+        private void LocateToggle()
+        {
+            if (!_toggle) _toggle = GetComponent<Toggle>();
+            if (!_toggle) _toggle = GetComponentInChildren<Toggle>();
+            if (!_toggle) Debug.LogError($"{gameObject.name}: Setting {SettingKey()} has no Toggle component");
         }
 
         private void Start()
@@ -63,5 +71,9 @@ namespace LizardKit.Settings
             if (_toggle) _toggle.onValueChanged.RemoveListener(ShiftState);
         }
 
+        public void Initialize()
+        {
+            Preload();
+        }
     }
 }
