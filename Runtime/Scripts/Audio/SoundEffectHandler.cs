@@ -34,7 +34,6 @@ namespace LizardKit.Audio
 
         public void PlayClipLocally(string clipname, float jiggle = 0.1f)
         {
-            if (_sources == null || clips == null) return;
             var clip = clips.FirstOrDefault(a => a.name == clipname);
             var jigglePitch = 1f + (UnityEngine.Random.Range(-100, 100) * (jiggle / 100f));
             foreach (var player in _sources)
@@ -62,6 +61,7 @@ namespace LizardKit.Audio
                 return;
             }
         }
+
         public static void PlayClipWithPitch(string clipname, float pitch = 0.1f)
         {
             if (_sources == null) return;
@@ -76,11 +76,13 @@ namespace LizardKit.Audio
                 return;
             }
         }
+
         public static void Play(string clipname)
         {
             if (!Instance) return;
             Instance.PlayClipLocally(clipname);
         }
+
         public static void PlayClean(string clipname)
         {
             if (!Instance) return;
@@ -96,5 +98,28 @@ namespace LizardKit.Audio
             }
         }
 
+        /// <summary>Plays a clip, which doesn't have to be in the list.</summary>
+        /// <param name="volume">On top of the volume from the settings.</param>
+        /// <param name="loop">Repeats until Stop is called on the result.</param>
+        /// <returns>Null when nothing plays.</returns>
+        public static PlayingSound PlaySound(AudioClip clip, float volume = 1f, float pitch = 1f, bool loop = false)
+        {
+            if (_sources == null || !Instance || !clip) return null;
+            var player = _sources.Find(source => !source.isPlaying);
+            if (!player)
+            {
+                // All of them are busy, so add one instead of dropping the sound.
+                player = Instance.gameObject.AddComponent<AudioSource>();
+                player.playOnAwake = false;
+                _sources.Add(player);
+            }
+
+            player.clip = clip;
+            player.volume = Volume * volume;
+            player.pitch = pitch;
+            player.loop = loop;
+            player.Play();
+            return new PlayingSound(player);
+        }
     }
 }
