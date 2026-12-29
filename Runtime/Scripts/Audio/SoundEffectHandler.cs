@@ -20,6 +20,14 @@ namespace LizardKit.Audio
             _sources = GetComponents<AudioSource>().ToList();
         }
 
+        public static void InstallSounds(List<AudioClip> clips)
+        {
+            foreach (var audioClip in clips)
+            {
+                if (!Instance.clips.Contains(audioClip)) Instance.clips.Add(audioClip);
+            }
+        }
+
         [Button]
         public void PlayTestEffect()
         {
