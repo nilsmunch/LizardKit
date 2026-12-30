@@ -45,7 +45,7 @@ namespace LizardKit.Scaffolding
 
         protected virtual void Awake()
         {
-            if (Persist && _instance)
+            if (Persist && _instance && _instance != this)
             {
                 Destroy(this);
                 return;
