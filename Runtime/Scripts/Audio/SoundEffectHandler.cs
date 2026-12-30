@@ -22,6 +22,7 @@ namespace LizardKit.Audio
 
         public static void InstallSounds(List<AudioClip> clips)
         {
+            if (!Instance) return;
             foreach (var audioClip in clips)
             {
                 if (!Instance.clips.Contains(audioClip)) Instance.clips.Add(audioClip);
