@@ -13,7 +13,7 @@ namespace LizardKit.Settings
 
         public override void Preload()
         {            
-            MusicManager.Instance.Source.volume = PlayerPrefs.GetFloat("bgm_volume", 0.5f);
+            MusicManager.Instance.Volume = GlobalPreload();
         }
 
         private void OnEnable()
@@ -28,7 +28,7 @@ namespace LizardKit.Settings
         protected override void ValueChanged(float val)
         {
             if (!MusicManager.Instance) return;
-            MusicManager.Instance.Source.volume = val;
+            MusicManager.Instance.Volume = val;
             PlayerPrefs.SetFloat("bgm_volume", val);
             PlayerPrefs.Save();
         }
